@@ -18,6 +18,7 @@ set(DEVTEST_SRC
     compare_med_synth_data.c
     read_event_common.c
     ../src/md5.c
+    ../src/sha1.c
     ../src/far_extras.c
     ../src/filetype.c
     ../src/flow.c
