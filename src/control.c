@@ -42,6 +42,8 @@ xmp_context xmp_create_context(void)
 	ctx->m.defpan = 100;
 	ctx->s.numvoc = SMIX_NUMVOC;
 	libxmp_init_random(&ctx->rng);
+	ctx->archive_file_offset = 0;
+	ctx->archive_file_done = 0;
 
 	return (xmp_context)ctx;
 }
