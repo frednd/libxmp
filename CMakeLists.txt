@@ -30,6 +30,7 @@ endif()
 
 option(LIBXMP_DISABLE_DEPACKERS     "Disable archive depackers" OFF)
 option(LIBXMP_DISABLE_PROWIZARD     "Disable ProWizard format loaders" OFF)
+option(LIBXMP_DISABLE_RAR           "Disable RAR depacker (unrar external command)" OFF)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/libxmp-sources.cmake)
 
@@ -43,6 +44,10 @@ if(LIBXMP_DISABLE_PROWIZARD)
     list(APPEND LIBXMP_DEFINES_PUBLIC -DLIBXMP_NO_PROWIZARD)
 else()
     list(APPEND LIBXMP_SRC_LIST ${LIBXMP_SRC_LIST_PROWIZARD})
+endif()
+
+if(LIBXMP_DISABLE_RAR)
+    list(APPEND LIBXMP_DEFINES_PUBLIC -DLIBXMP_NO_RAR)
 endif()
 
 if(MSVC)
