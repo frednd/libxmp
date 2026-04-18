@@ -303,6 +303,7 @@ int libxmp_decrunch(HIO_HANDLE *h, const char *filename, char **temp)
 			cmd[i++] = filename;
 			cmd[i++] = "STDOUT";
 			cmd[i++] = NULL;
+#ifndef LIBXMP_NO_RAR
 		} else if (memcmp(b, "Rar", 3) == 0) {
 			/* rar */
 			D_(D_INFO "rar");
@@ -319,6 +320,9 @@ int libxmp_decrunch(HIO_HANDLE *h, const char *filename, char **temp)
 			cmd[i++] = filename;
 			cmd[i++] = NULL;
 		}
+#else
+		}
+#endif
 	}
 
 	if (hio_seek(h, 0, SEEK_SET) < 0) {
