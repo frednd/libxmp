@@ -385,10 +385,21 @@ static int load_module(xmp_context opaque, HIO_HANDLE *h)
 
 #ifndef LIBXMP_CORE_PLAYER
 	if (test_result == 0 && load_result == 0) {
+		/* Clamp h->size (and m->size) to the actual bytes consumed by the
+		 * format loader. This ensures that get_file_data and set_md5sum
+		 * operate on the exact module bytes rather than the full input
+		 * buffer, which is critical when the module is embedded inside a
+		 * larger binary (binary ripping). */
+		long actual_size = hio_tell(h);
+		if (actual_size > 0 && actual_size < h->size) {
+			h->size = actual_size;
+			m->size = actual_size;
+		}
+
 		set_md5sum(h, m->md5);
 		// set_sha1sum(h, m->sha1);
 		// set_sha256sum(h, m->sha256);
-		
+
 		get_file_data(h, &m->file_data);
 
 		if (h->filename) {
