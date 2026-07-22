@@ -242,7 +242,11 @@ char *libxmp_copy_adjust(char *s, uint8 *r, int n)
 	strncpy(s, (char *)r, n);
 
 	for (i = 0; s[i] && i < n; i++) {
-		if (!isprint((unsigned char)s[i]) || ((uint8)s[i] > 127))
+		unsigned char c = (unsigned char)s[i];
+		/* Blank out control characters, but keep bytes >127 intact --
+		 * those are meaningful characters in the module's original
+		 * charset and get converted to UTF-8 by the caller. */
+		if (c < 32 || c == 127)
 			s[i] = '.';
 	}
 
