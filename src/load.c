@@ -304,8 +304,16 @@ static int load_module(xmp_context opaque, HIO_HANDLE *h)
 	}
 
 #ifndef LIBXMP_CORE_PLAYER
-	if (test_result == 0 && load_result == 0)
+	if (test_result == 0 && load_result == 0) {
 		set_md5sum(h, m->md5);
+
+		if (h->filename) {
+			m->ext_filename = (char*)calloc(1, strlen(h->filename) + 1);
+			strcpy(m->ext_filename, h->filename);
+		}
+		else
+			m->ext_filename = NULL;
+	}
 #endif
 
 	libxmp_load_epilogue(ctx);
@@ -556,6 +564,10 @@ void xmp_release_module(xmp_context opaque)
 
 	free(m->comment);
 	m->comment = NULL;
+
+	free(m->ext_filename);
+	m->ext_filename = NULL;
+
 
 	D_("free dirname/basename");
 	free(m->dirname);

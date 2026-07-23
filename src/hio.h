@@ -22,6 +22,7 @@ typedef struct {
 	} handle;
 	int error;
 	int noclose;
+	char *filename;
 } HIO_HANDLE;
 
 LIBXMP_BEGIN_DECLS
