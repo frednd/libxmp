@@ -520,6 +520,7 @@ struct module_data {
 	char *comment;			/* Comments, if any */
 	char *ext_filename;	
 	uint8 md5[16];			/* MD5 message digest */
+	unsigned char *file_data;		/* Original file data */
 	int size;			/* File size */
 	double rrate;			/* Replay rate */
 	double time_factor;		/* Time conversion constant */
