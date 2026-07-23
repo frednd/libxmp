@@ -249,8 +249,12 @@ char *libxmp_adjust_string(char *s)
 {
 	int i;
 
+	/* Blank out control characters, but keep bytes >127 intact -- those
+	 * are meaningful characters in the module's original charset (e.g.
+	 * CP437 or ISO-8859-1) and get converted to UTF-8 by the caller. */
 	for (i = 0; i < strlen(s); i++) {
-		if (!isprint((unsigned char)s[i]) || ((uint8) s[i] > 127))
+		unsigned char c = (unsigned char)s[i];
+		if (c < 32 || c == 127)
 			s[i] = ' ';
 	}
 

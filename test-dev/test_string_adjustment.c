@@ -6,6 +6,6 @@ TEST(test_string_adjustment)
 		'\x80', 'w', 'o', 'r', 'l', 'd', ' ', ' ', ' ', 0 };
 
 	libxmp_adjust_string(string);
-	fail_unless(strcmp(string, "hello      world") == 0, "adjustment error");
+	fail_unless(strcmp(string, "hello     \x80world") == 0, "adjustment error");
 }
 END_TEST
