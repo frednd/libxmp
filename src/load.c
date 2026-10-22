@@ -396,7 +396,7 @@ static int load_module(xmp_context opaque, HIO_HANDLE *h)
 		 * buffer, which is critical when the module is embedded inside a
 		 * larger binary (binary ripping). */
 		long actual_size = hio_tell(h);
-		if (actual_size > 0 && actual_size < h->size) {
+		if (ctx->clamp_size && actual_size > 0 && actual_size < h->size) {
 			h->size = actual_size;
 			m->size = actual_size;
 		}
@@ -443,6 +443,16 @@ void xmp_set_archive_file_offset(xmp_context opaque, int archive_file_offset)
 {
 	struct context_data *ctx = (struct context_data *)opaque;
 	ctx->archive_file_offset = archive_file_offset;
+}
+
+/* When enabled, a loaded module's size (and the data/MD5 derived from it) is
+ * clamped to the bytes the format loader actually consumed. Meant for modules
+ * ripped out of larger binaries; off by default so normal module files keep
+ * hashes computed over the whole file. */
+void xmp_set_clamp_size(xmp_context opaque, int enable)
+{
+	struct context_data *ctx = (struct context_data *)opaque;
+	ctx->clamp_size = enable ? 1 : 0;
 }
 
 int xmp_get_archive_file_offset(xmp_context opaque, int *done)

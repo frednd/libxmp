@@ -541,6 +541,7 @@ struct context_data {
 	int state;
 	int archive_file_offset;
 	int archive_file_done;
+	int clamp_size;		/* clamp module size to bytes consumed (binary ripping) */
 };
 
 

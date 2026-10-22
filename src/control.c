@@ -41,6 +41,7 @@ xmp_context xmp_create_context(void)
 	ctx->s.numvoc = SMIX_NUMVOC;
 	ctx->archive_file_offset = 0;
 	ctx->archive_file_done = 0;
+	ctx->clamp_size = 0;
 
 	return (xmp_context)ctx;
 }
