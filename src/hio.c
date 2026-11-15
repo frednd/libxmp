@@ -383,6 +383,7 @@ HIO_HANDLE *hio_open(const char *path, const char *mode)
 	h->filename = NULL;
 	h->archive_file_offset = 0;
 	h->archive_file_done = 0;
+	h->archive_file_mtime = 0;
 
 	return h;
 
@@ -415,6 +416,7 @@ HIO_HANDLE *hio_open_mem(const void *ptr, long size, int free_after_use)
 	h->filename = NULL;
 	h->archive_file_offset = 0;
 	h->archive_file_done = 0;
+	h->archive_file_mtime = 0;
 
 	return h;
 }
@@ -439,6 +441,7 @@ HIO_HANDLE *hio_open_file(FILE *f)
 	h->filename = NULL;
 	h->archive_file_offset = 0;
 	h->archive_file_done = 0;
+	h->archive_file_mtime = 0;
 
 	return h;
 }
@@ -480,6 +483,7 @@ HIO_HANDLE *hio_open_callbacks(void *priv, struct xmp_callbacks callbacks)
 	h->filename = NULL;
 	h->archive_file_offset = 0;
 	h->archive_file_done = 0;
+	h->archive_file_mtime = 0;
 
 	return h;
 }
@@ -505,6 +509,7 @@ static int hio_close_internal(HIO_HANDLE *h)
 		h->filename = NULL;
 		h->archive_file_offset = 0;
 		h->archive_file_done = 0;
+		h->archive_file_mtime = 0;
 	}
 
 	return ret;
@@ -526,6 +531,7 @@ int hio_reopen_mem(const void *ptr, long size, int free_after_use, HIO_HANDLE *h
 	h->filename = NULL;
 	int offset = h->archive_file_offset;
 	int done = h->archive_file_done;
+	long mtime = h->archive_file_mtime;
 
 	ret = hio_close_internal(h);
 	if (ret < 0) {
@@ -540,6 +546,7 @@ int hio_reopen_mem(const void *ptr, long size, int free_after_use, HIO_HANDLE *h
 	h->filename = filename_backup;
 	h->archive_file_offset = offset;
 	h->archive_file_done = done;
+	h->archive_file_mtime = mtime;
 	return 0;
 }
 

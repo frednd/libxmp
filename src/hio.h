@@ -25,6 +25,7 @@ typedef struct {
 	char *filename;
 	int archive_file_offset;
 	int archive_file_done;
+	long archive_file_mtime;	/* archive member mtime (unix seconds), 0 = unknown */
 } HIO_HANDLE;
 
 int8	hio_read8s	(HIO_HANDLE *);

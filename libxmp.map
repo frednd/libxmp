@@ -76,4 +76,5 @@ XMP_4.5 {
     xmp_set_archive_file_offset;
     xmp_set_clamp_size;
     xmp_get_archive_file_offset;
+    xmp_get_archive_file_mtime;
 } XMP_4.4;

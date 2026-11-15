@@ -382,7 +382,8 @@ struct module_data {
 	char *basename;			/* file basename */
 	const char *filename;		/* Module file name */
 	char *comment;			/* Comments, if any */
-	char *ext_filename;	
+	char *ext_filename;
+	long ext_mtime;		/* archive member mtime (unix seconds), 0 = unknown */	
 	uint8 md5[16];			/* MD5 message digest */
 	// uint8 sha1[20];			/* SHA1 */
 	// uint8 sha256[32];		/* SHA256 */

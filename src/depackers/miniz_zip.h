@@ -12,6 +12,7 @@
 #define mz_zip_reader_is_file_encrypted libxmp_zip_reader_is_file_encrypted
 #define mz_zip_reader_is_file_supported libxmp_zip_reader_is_file_supported
 #define mz_zip_reader_get_filename libxmp_zip_reader_get_filename
+#define mz_zip_reader_get_dos_datetime libxmp_zip_reader_get_dos_datetime
 #define mz_zip_reader_locate_file libxmp_zip_reader_locate_file
 #define mz_zip_reader_locate_file_v2 libxmp_zip_reader_locate_file_v2
 #define mz_zip_reader_file_stat libxmp_zip_reader_file_stat
@@ -219,6 +220,8 @@ MINIZ_EXPORT mz_bool mz_zip_reader_is_file_supported(mz_zip_archive *pZip, mz_ui
 /* Retrieves the filename of an archive file entry. */
 /* Returns the number of bytes written to pFilename, or if filename_buf_size is 0 this function returns the number of bytes needed to fully store the filename. */
 MINIZ_EXPORT mz_uint mz_zip_reader_get_filename(mz_zip_archive *pZip, mz_uint file_index, char *pFilename, mz_uint filename_buf_size);
+/* Raw MS-DOS time/date of an entry (works with MINIZ_NO_TIME). */
+MINIZ_EXPORT mz_bool mz_zip_reader_get_dos_datetime(mz_zip_archive *pZip, mz_uint file_index, mz_uint16 *pTime, mz_uint16 *pDate);
 
 /* Attempts to locates a file in the archive's central directory. */
 /* Valid flags: MZ_ZIP_FLAG_CASE_SENSITIVE, MZ_ZIP_FLAG_IGNORE_PATH */

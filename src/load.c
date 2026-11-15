@@ -413,6 +413,7 @@ static int load_module(xmp_context opaque, HIO_HANDLE *h)
 		}
 		else
 			m->ext_filename = NULL;
+		m->ext_mtime = h->archive_file_mtime;
 	}
 #endif
 
@@ -453,6 +454,19 @@ void xmp_set_clamp_size(xmp_context opaque, int enable)
 {
 	struct context_data *ctx = (struct context_data *)opaque;
 	ctx->clamp_size = enable ? 1 : 0;
+}
+
+/* Modification time of the archive member the loaded module came from (zip/lha
+ * entry header), as unix seconds; 0 when unknown or not loaded from an archive.
+ * zip DOS times carry no timezone and are returned as if they were UTC. */
+long xmp_get_archive_file_mtime(xmp_context opaque)
+{
+	struct context_data *ctx = (struct context_data *)opaque;
+#ifndef LIBXMP_CORE_PLAYER
+	return ctx->m.ext_mtime;
+#else
+	return 0;
+#endif
 }
 
 int xmp_get_archive_file_offset(xmp_context opaque, int *done)
@@ -706,6 +720,7 @@ void xmp_release_module(xmp_context opaque)
 
 	free(m->ext_filename);
 	m->ext_filename = NULL;
+	m->ext_mtime = 0;
 
 	D_("free dirname/basename");
 	free(m->dirname);

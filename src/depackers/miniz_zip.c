@@ -1537,6 +1537,16 @@ const char *mz_zip_get_error_string(mz_zip_error mz_err) {
 }
 #endif
 
+mz_bool mz_zip_reader_get_dos_datetime(mz_zip_archive *pZip, mz_uint file_index, mz_uint16 *pTime, mz_uint16 *pDate)
+{
+    const mz_uint8 *p = mz_zip_get_cdh(pZip, file_index);
+    if (!p)
+        return MZ_FALSE;
+    *pTime = MZ_READ_LE16(p + MZ_ZIP_CDH_FILE_TIME_OFS);
+    *pDate = MZ_READ_LE16(p + MZ_ZIP_CDH_FILE_DATE_OFS);
+    return MZ_TRUE;
+}
+
 mz_uint mz_zip_reader_get_filename(mz_zip_archive *pZip, mz_uint file_index, char *pFilename, mz_uint filename_buf_size)
 {
     mz_uint n;

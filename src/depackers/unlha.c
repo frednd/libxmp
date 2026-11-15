@@ -107,6 +107,7 @@ static int decrunch_lha(HIO_HANDLE *in, void **out, long *outlen)
     }
     in->filename = (char*)calloc(1, strlen(header->filename) + 1);
     strcpy(in->filename, header->filename);
+    in->archive_file_mtime = (long) header->timestamp;
 
     error = 0;
 
