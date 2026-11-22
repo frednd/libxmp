@@ -122,6 +122,9 @@ FILE *make_temp_file(char **filename) {
 	char tmp[XMP_MAXPATH];
 	FILE *temp;
 	int fd;
+#ifdef HAVE_UMASK
+	mode_t old_umask;
+#endif
 
 	if (get_temp_dir(tmp, XMP_MAXPATH) < 0)
 		return NULL;
@@ -131,10 +134,17 @@ FILE *make_temp_file(char **filename) {
 	if ((*filename = libxmp_strdup(tmp)) == NULL)
 		goto err;
 
+	/* mkstemp() creates the file 0600 on its own; the umask only guards old
+	 * libcs. Restore the caller's umask straight away — leaving it at 0177
+	 * made every directory the host program created afterwards 0600. */
 #ifdef HAVE_UMASK
-	umask(0177);
+	old_umask = umask(0177);
 #endif
-	if ((fd = mkstemp(*filename)) < 0)
+	fd = mkstemp(*filename);
+#ifdef HAVE_UMASK
+	umask(old_umask);
+#endif
+	if (fd < 0)
 		goto err2;
 
 	if ((temp = fdopen(fd, "w+b")) == NULL)
